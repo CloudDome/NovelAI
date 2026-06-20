@@ -1,0 +1,145 @@
+/* stylelint-disable */
+@import url('https://resource-static.bj.bcebos.com/fonts/Montserrat-VariableFont_wght.woff2');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 小说Agent - 暗色编辑风设计系统 */
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+    /* 主背景：深蓝黑 #0B0F19 */
+    --background: 226 34% 7%;
+    --foreground: 220 14% 90%;
+    /* 卡片/次级背景 #0F172A */
+    --card: 222 47% 11%;
+    --card-foreground: 220 14% 90%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 220 14% 90%;
+    /* 主色：琥珀橙，用于激活态/CTA #C9863A */
+    --primary: 30 58% 51%;
+    --primary-foreground: 0 0% 100%;
+    /* 次色 */
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 220 14% 90%;
+    --muted: 220 20% 14%;
+    --muted-foreground: 220 10% 55%;
+    /* 强调色：青蓝 #3A8BC9 */
+    --accent: 207 58% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    /* 边框 #1F2937 */
+    --border: 217 20% 17%;
+    --input: 217 20% 17%;
+    --ring: 30 58% 51%;
+    --chart-1: 30 58% 51%;
+    --chart-2: 207 58% 51%;
+    --chart-3: 160 50% 45%;
+    --chart-4: 280 55% 58%;
+    --chart-5: 340 65% 55%;
+    /* 侧边栏 */
+    --sidebar-background: 222 47% 9%;
+    --sidebar-foreground: 220 10% 75%;
+    --sidebar-primary: 30 58% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 217 20% 14%;
+    --sidebar-ring: 30 58% 51%;
+  }
+
+  /* 亮色主题 */
+  .light {
+    color-scheme: light;
+    --background: 220 20% 97%;
+    --foreground: 222 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 40% 12%;
+    --primary: 30 65% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 222 30% 20%;
+    --muted: 220 15% 93%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 207 60% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 84%;
+    --input: 220 15% 84%;
+    --ring: 30 65% 45%;
+    --chart-1: 30 65% 45%;
+    --chart-2: 207 60% 45%;
+    --chart-3: 160 50% 38%;
+    --chart-4: 280 50% 50%;
+    --chart-5: 340 60% 50%;
+    --sidebar-background: 220 20% 95%;
+    --sidebar-foreground: 220 15% 35%;
+    --sidebar-primary: 30 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 88%;
+    --sidebar-accent-foreground: 222 40% 12%;
+    --sidebar-border: 220 15% 80%;
+    --sidebar-ring: 30 65% 45%;
+  }
+
+  /* 暗色主题 */
+  :root, .dark {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+/* 文字渐变工具类 */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15);
+}
+
+/* 激活状态左边框指示器 */
+.nav-active {
+  border-left: 2px solid hsl(var(--primary));
+  background: hsl(var(--sidebar-accent));
+  color: hsl(var(--foreground));
+}
+
+/* 代码/数字字体 */
+.font-mono-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
